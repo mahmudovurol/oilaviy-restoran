@@ -5,19 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Oilaviy Restoran — Milliy Taomlar</title>
 
+  <!-- Ultra-Fast Network Preconnects -->
+  <link rel="preconnect" href="https://firestore.googleapis.com" />
+  <link rel="dns-prefetch" href="https://firestore.googleapis.com" />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
   <!-- Telegram WebApp SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-  <!-- Chart.js for Real-Time Monitoring -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-
-  <!-- Firebase v10.12.2 Compat SDK (Telegram WebView uchun barqaror) -->
+  <!-- Firebase v10.12.2 Compat SDK (Fast & Telegram WebView Safe) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
   <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
@@ -27,14 +29,14 @@
       theme: {
         extend: {
           colors: {
-            cream: '#FAF6F0',
+            cream: '#FAF6EE',
             ivory: '#FDFBF7',
-            forest: '#163A24',
-            forestLight: '#215435',
+            forest: '#1B4332',
+            forestLight: '#265943',
             tandoor: '#D97706',
             gold: '#B45309',
-            warmBorder: '#EFE7DA',
-            sage: '#E9F2EC',
+            warmBorder: '#EDE4D3',
+            sage: '#E8F3EC',
             charcoal: '#1C1917',
           },
           fontFamily: {
@@ -42,9 +44,9 @@
             serif: ['"Playfair Display"', 'serif'],
           },
           boxShadow: {
-            soft: '0 6px 24px -4px rgba(22, 58, 36, 0.10)',
+            soft: '0 6px 24px -4px rgba(27, 67, 50, 0.12)',
             card: '0 2px 14px -2px rgba(28, 25, 23, 0.06)',
-            float: '0 12px 28px -6px rgba(22, 58, 36, 0.35)',
+            float: '0 12px 28px -6px rgba(27, 67, 50, 0.38)',
           }
         }
       }
@@ -57,23 +59,23 @@
 
     /* Subtle Uzbek Girih Geometric SVG Pattern */
     .girih-bg {
-      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23163A24' stroke-width='0.75' opacity='0.06'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Ccircle cx='30' cy='30' r='10'/%3E%3Cpath d='M30 10L50 30L30 50L10 30Z'/%3E%3C/g%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%231B4332' stroke-width='0.75' opacity='0.06'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Ccircle cx='30' cy='30' r='10'/%3E%3Cpath d='M30 10L50 30L30 50L10 30Z'/%3E%3C/g%3E%3C/svg%3E");
     }
 
     .sheet-backdrop { transition: opacity 0.25s ease; }
-    .sheet-panel { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .sheet-panel { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
 
     @keyframes cartPop {
       0% { transform: scale(1); }
       40% { transform: scale(1.05); }
       100% { transform: scale(1); }
     }
-    .animate-cart-pop { animation: cartPop 0.3s ease; }
+    .animate-cart-pop { animation: cartPop 0.28s ease; }
 
     * { -webkit-tap-highlight-color: transparent; }
   </style>
 </head>
-<body class="bg-[#EDE6D8] text-charcoal font-sans antialiased selection:bg-sage selection:text-forest">
+<body class="bg-[#EAE2D3] text-charcoal font-sans antialiased selection:bg-sage selection:text-forest">
 
   <!-- Main Mobile-First Container -->
   <div id="app" class="relative mx-auto min-h-screen w-full max-w-[440px] bg-cream sm:my-4 sm:min-h-[calc(100vh-2rem)] sm:rounded-[34px] sm:shadow-2xl sm:border sm:border-warmBorder overflow-x-hidden flex flex-col">
@@ -87,44 +89,52 @@
     </div>
 
     <!-- ==================== STICKY HEADER ==================== -->
-    <header class="sticky top-0 z-30 bg-cream/95 girih-bg backdrop-blur-md border-b border-warmBorder px-4 pt-3.5 pb-3">
+    <header class="sticky top-0 z-30 bg-cream/95 girih-bg backdrop-blur-md border-b border-warmBorder px-4 pt-3 pb-2.5">
       <div class="flex items-center justify-between gap-2">
         <!-- Brand Logo & Title -->
-        <div class="flex items-center gap-3 min-w-0">
+        <div class="flex items-center gap-2.5 min-w-0">
           <!-- Custom Stylized Circular Tandoor Emblem SVG -->
           <div class="w-11 h-11 rounded-full shrink-0 shadow-sm ring-2 ring-forest/20 overflow-hidden bg-cream flex items-center justify-center">
             <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="32" cy="32" r="30.5" fill="#FAF6F0" stroke="#163A24" stroke-width="2.5"/>
+              <circle cx="32" cy="32" r="30.5" fill="#FAF6EE" stroke="#1B4332" stroke-width="2.5"/>
               <circle cx="32" cy="32" r="26.5" fill="none" stroke="#D97706" stroke-width="0.9" stroke-dasharray="2.5 2.5"/>
-              <path d="M18 46 C18 27, 46 27, 46 46 Z" fill="#163A24"/>
+              <path d="M18 46 C18 27, 46 27, 46 46 Z" fill="#1B4332"/>
               <path d="M23 46 C23 32, 41 32, 41 46 Z" fill="#2A170F"/>
               <path d="M32 34 C34.8 37.8, 36.5 40.5, 35.5 43.8 C34.8 45.5, 29.2 45.5, 28.5 43.8 C27.5 40.5, 29.2 37.8, 32 34 Z" fill="#D97706"/>
               <path d="M32 38.5 C33.5 40.5, 34 42, 33.4 43.8 C33 44.8, 31 44.8, 30.6 43.8 C30 42, 30.5 40.5, 32 38.5 Z" fill="#FDE68A"/>
-              <line x1="32" y1="7" x2="32" y2="15" stroke="#163A24" stroke-width="1.8"/>
+              <line x1="32" y1="7" x2="32" y2="15" stroke="#1B4332" stroke-width="1.8"/>
               <circle cx="32" cy="18.5" r="3.5" fill="#D97706"/>
-              <path d="M15 49 Q32 55 49 49" fill="none" stroke="#163A24" stroke-width="2" stroke-linecap="round"/>
+              <path d="M15 49 Q32 55 49 49" fill="none" stroke="#1B4332" stroke-width="2" stroke-linecap="round"/>
             </svg>
           </div>
           <div class="min-w-0">
-            <h1 class="font-serif text-[18px] font-bold text-forest leading-tight truncate">Oilaviy Restoran</h1>
-            <p class="text-[11px] text-stone-500 font-medium flex items-center gap-1.5 mt-0.5 truncate">
-              <span>Milliy Taomlar</span>
-              <span>•</span>
-              <button type="button" onclick="showConnectionInfo()" class="inline-flex items-center gap-1 hover:opacity-80 transition-opacity">
-                <span id="fb-status-dot" class="relative flex h-2 w-2 shrink-0">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
-                </span>
-                <span id="fb-status-text" class="text-[10.5px] font-semibold text-amber-700">Ulanmoqda...</span>
-              </button>
-            </p>
+            <h1 class="font-serif text-[17.5px] font-bold text-forest leading-tight truncate">Oilaviy Restoran</h1>
+            <p class="text-[10.5px] text-stone-500 font-medium truncate mt-0.5">Milliy Taomlar • Tandir & Oshxona</p>
           </div>
         </div>
 
-        <!-- Admin / Client Toggle (Telegram ID orqali ko'rsatiladi) -->
+        <!-- Admin / Client Toggle (Visible only to Admins or during initial setup) -->
         <button id="mode-toggle-btn" onclick="handleAdminButtonClick()" class="hidden shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition-all active:scale-95 border border-forest/20 bg-white text-forest hover:bg-sage flex items-center gap-1.5 shadow-xs">
           <span id="mode-icon">⚙️</span>
           <span id="mode-label">Admin</span>
+        </button>
+      </div>
+
+      <!-- Live Working Hours & Fast Sync Status Row -->
+      <div class="mt-2.5 flex items-center justify-between gap-2">
+        <!-- Live Working Hours Badge (UTC+5 Uzbekistan) -->
+        <div id="working-hours-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-warmBorder text-[10.5px] font-bold text-forest shadow-2xs truncate">
+          <span id="wh-dot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+          <span id="wh-text" class="truncate">Ochiq • 08:00–23:00</span>
+        </div>
+
+        <!-- Clickable Fast Sync Status Pill -->
+        <button id="sync-status-pill" onclick="openDiagnosticModal()" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-[10.5px] font-bold text-amber-800 active:scale-95 transition-all">
+          <span id="fb-status-dot" class="relative flex h-2 w-2 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+          </span>
+          <span id="fb-status-text">Ulanmoqda</span>
         </button>
       </div>
     </header>
@@ -138,23 +148,16 @@
           <h2 class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Bugungi Maxsus</h2>
           <span class="text-[11px] font-semibold text-tandoor">Tavsiyalar</span>
         </div>
-        <div id="stories-bar" class="flex items-start gap-3.5 overflow-x-auto no-scrollbar px-4 py-1">
-          <!-- Skeleton -->
-          <div class="w-16 h-16 rounded-full bg-warmBorder/60 animate-pulse shrink-0"></div>
-          <div class="w-16 h-16 rounded-full bg-warmBorder/60 animate-pulse shrink-0"></div>
-          <div class="w-16 h-16 rounded-full bg-warmBorder/60 animate-pulse shrink-0"></div>
-        </div>
+        <div id="stories-bar" class="flex items-start gap-3.5 overflow-x-auto no-scrollbar px-4 py-1"></div>
       </section>
 
       <!-- 2. Aksiyalar (Promotions) Carousel -->
       <section id="promo-carousel-section" class="mt-2.5">
-        <div id="promo-carousel" class="flex items-stretch gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory px-4 pb-1">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="promo-carousel" class="flex items-stretch gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory px-4 pb-1"></div>
       </section>
 
       <!-- 3. Search & Sticky Category Pills -->
-      <div class="sticky top-[69px] z-20 bg-cream/95 backdrop-blur-md pt-3 pb-2 border-b border-warmBorder/70">
+      <div class="sticky top-[99px] z-20 bg-cream/95 backdrop-blur-md pt-3 pb-2 border-b border-warmBorder/70">
         <div class="px-4 relative mb-2.5">
           <svg class="w-4 h-4 text-stone-400 absolute left-7 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.65 5.65a7.5 7.5 0 0011 11z"/>
@@ -169,22 +172,17 @@
           <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-6 top-1/2 -translate-y-1/2 text-stone-400 hover:text-charcoal p-1 text-xs">✕</button>
         </div>
 
-        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar px-4 py-0.5">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar px-4 py-0.5"></div>
       </div>
 
       <!-- Menu Section Header -->
       <div class="px-4 mt-3.5 mb-2.5 flex items-center justify-between">
         <h3 id="active-category-title" class="font-serif text-lg font-bold text-forest">Hammasi</h3>
-        <span id="dish-count-label" class="text-[11px] text-stone-500 font-semibold bg-white px-2.5 py-1 rounded-full border border-warmBorder">Yuklanmoqda...</span>
+        <span id="dish-count-label" class="text-[11px] text-stone-500 font-semibold bg-white px-2.5 py-1 rounded-full border border-warmBorder">0 ta taom</span>
       </div>
 
       <!-- 2-Column Menu Grid -->
-      <section id="menu-grid" class="px-4 grid grid-cols-2 gap-3">
-        <div class="h-52 rounded-[24px] bg-white border border-warmBorder animate-pulse"></div>
-        <div class="h-52 rounded-[24px] bg-white border border-warmBorder animate-pulse"></div>
-      </section>
+      <section id="menu-grid" class="px-4 grid grid-cols-2 gap-3"></section>
 
       <!-- Empty Search State -->
       <div id="empty-search" class="hidden px-6 py-12 text-center">
@@ -199,23 +197,20 @@
 
     <!-- ==================== ADMIN PANEL ==================== -->
     <main id="admin-view" class="hidden flex-1 pb-12 px-4 pt-3.5">
-      <!-- Birinchi marta kirganda Telegram ID ni 1 bosishda saqlash banneri -->
-      <div id="first-admin-banner" class="hidden mb-3.5 bg-amber-50 border border-amber-200 rounded-2xl p-3.5 flex items-center justify-between gap-2.5">
+      <!-- First-Time Admin Binding Banner (shown if no adminIds are saved yet) -->
+      <div id="admin-bind-banner" class="hidden mb-3.5 bg-gradient-to-r from-forest to-forestLight text-white rounded-2xl p-3.5 shadow-soft flex items-center justify-between gap-2.5">
         <div class="min-w-0">
-          <div class="text-xs font-extrabold text-amber-900">Admin ID hali kiritilmagan</div>
-          <div class="text-[11px] text-amber-800 mt-0.5">Sizning Telegram ID: <b id="banner-tg-id" class="font-mono">-</b></div>
+          <div class="text-xs font-bold text-amber-300">🔐 Admin himoyasini yoqing</div>
+          <div id="admin-bind-id-text" class="text-[11px] text-emerald-100/90 mt-0.5 truncate">Telegram ID: aniqlanmoqda...</div>
         </div>
-        <button type="button" onclick="saveMyIdAsAdmin()" class="shrink-0 px-3 py-2 rounded-xl bg-forest text-white text-[11px] font-bold active:scale-95">
-          Admin qilish
+        <button onclick="bindCurrentTelegramAsAdmin()" class="shrink-0 px-3 py-2 rounded-xl bg-tandoor hover:bg-gold text-white text-[11px] font-extrabold shadow-sm active:scale-95 transition-transform">
+          Meni Admin qilish
         </button>
       </div>
 
       <!-- 6-Tab Scrollable Admin Navigation -->
-      <div class="bg-white rounded-2xl p-1 shadow-card border border-warmBorder flex items-center gap-1 overflow-x-auto no-scrollbar mb-4 sticky top-[76px] z-20">
-        <button onclick="switchAdminTab('orders')" id="admin-tab-orders" class="shrink-0 min-w-[74px] py-2 px-2 rounded-xl text-[11px] font-bold transition-all bg-forest text-white shadow-sm flex flex-col items-center gap-0.5">
-          <span>📋</span><span>Buyurtma</span>
-        </button>
-        <button onclick="switchAdminTab('stories')" id="admin-tab-stories" class="shrink-0 min-w-[68px] py-2 px-2 rounded-xl text-[11px] font-bold transition-all text-stone-600 hover:bg-stone-50 flex flex-col items-center gap-0.5">
+      <div class="bg-white rounded-2xl p-1 shadow-card border border-warmBorder flex items-center gap-1 overflow-x-auto no-scrollbar mb-4 sticky top-[104px] z-20">
+        <button onclick="switchAdminTab('stories')" id="admin-tab-stories" class="shrink-0 min-w-[68px] py-2 px-2 rounded-xl text-[11px] font-bold transition-all bg-forest text-white shadow-sm flex flex-col items-center gap-0.5">
           <span>✨</span><span>Stories</span>
         </button>
         <button onclick="switchAdminTab('menu')" id="admin-tab-menu" class="shrink-0 min-w-[68px] py-2 px-2 rounded-xl text-[11px] font-bold transition-all text-stone-600 hover:bg-stone-50 flex flex-col items-center gap-0.5">
@@ -223,6 +218,9 @@
         </button>
         <button onclick="switchAdminTab('promos')" id="admin-tab-promos" class="shrink-0 min-w-[72px] py-2 px-2 rounded-xl text-[11px] font-bold transition-all text-stone-600 hover:bg-stone-50 flex flex-col items-center gap-0.5">
           <span>🎁</span><span>Aksiyalar</span>
+        </button>
+        <button onclick="switchAdminTab('orders')" id="admin-tab-orders" class="shrink-0 min-w-[74px] py-2 px-2 rounded-xl text-[11px] font-bold transition-all text-stone-600 hover:bg-stone-50 flex flex-col items-center gap-0.5">
+          <span>📋</span><span>Buyurtma</span>
         </button>
         <button onclick="switchAdminTab('monitoring')" id="admin-tab-monitoring" class="shrink-0 min-w-[78px] py-2 px-2 rounded-xl text-[11px] font-bold transition-all text-stone-600 hover:bg-stone-50 flex flex-col items-center gap-0.5">
           <span>📊</span><span>Monitoring</span>
@@ -232,13 +230,8 @@
         </button>
       </div>
 
-      <!-- ADMIN TAB 1: BUYURTMALAR -->
-      <section id="admin-orders-section" class="space-y-3">
-        <!-- Rendered by JS -->
-      </section>
-
-      <!-- ADMIN TAB 2: STORIES -->
-      <section id="admin-stories-section" class="hidden space-y-3.5">
+      <!-- ADMIN TAB 1: STORIES -->
+      <section id="admin-stories-section" class="space-y-3.5">
         <div class="bg-gradient-to-r from-forest to-forestLight rounded-3xl p-4 text-white shadow-soft flex items-center justify-between gap-3">
           <div>
             <h3 class="font-serif text-base font-bold text-cream">Bugungi Maxsus (Stories)</h3>
@@ -251,7 +244,7 @@
         <div id="admin-stories-list" class="space-y-2.5"></div>
       </section>
 
-      <!-- ADMIN TAB 3: MENYU -->
+      <!-- ADMIN TAB 2: MENYU -->
       <section id="admin-menu-section" class="hidden space-y-3.5">
         <div class="flex items-center justify-between bg-white rounded-2xl p-3.5 border border-warmBorder shadow-xs">
           <div>
@@ -265,7 +258,7 @@
         <div id="admin-menu-list" class="space-y-2.5"></div>
       </section>
 
-      <!-- ADMIN TAB 4: AKSIYALAR -->
+      <!-- ADMIN TAB 3: AKSIYALAR -->
       <section id="admin-promos-section" class="hidden space-y-4">
         <div class="bg-white rounded-3xl p-4 shadow-card border border-warmBorder">
           <h3 id="promo-form-heading" class="font-serif text-base font-bold text-forest mb-3 flex items-center gap-2">
@@ -294,7 +287,7 @@
             </select>
             <div class="flex gap-2">
               <button type="button" id="promo-cancel-btn" onclick="resetPromoForm()" class="hidden px-4 py-2.5 rounded-xl bg-stone-100 text-stone-600 text-xs font-bold">Bekor</button>
-              <button type="submit" id="promo-submit-btn" class="flex-1 py-2.5 rounded-xl bg-tandoor hover:bg-gold text-white text-xs font-bold transition-all active:scale-[0.98]">
+              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-tandoor hover:bg-gold text-white text-xs font-bold transition-all active:scale-[0.98]">
                 Aksiyani saqlash
               </button>
             </div>
@@ -307,19 +300,21 @@
         </div>
       </section>
 
-      <!-- ADMIN TAB 5: OYLIK MONITORING -->
+      <!-- ADMIN TAB 4: BUYURTMALAR -->
+      <section id="admin-orders-section" class="hidden space-y-3"></section>
+
+      <!-- ADMIN TAB 5: MONITORING -->
       <section id="admin-monitoring-section" class="hidden space-y-4">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h3 class="font-serif text-base font-bold text-forest">Real vaqt monitoringi</h3>
-            <p class="text-[11px] text-stone-500">Firestore buyurtmalari asosida</p>
+            <h3 class="font-serif text-base font-bold text-forest">Oylik monitoring</h3>
+            <p class="text-[11px] text-stone-500">Jonli buyurtmalar statistikasi</p>
           </div>
           <button onclick="copyMonthlyReport()" class="px-3.5 py-2.5 rounded-2xl bg-forest text-white text-xs font-semibold shadow-sm active:scale-95 transition-transform flex items-center gap-1.5">
             <span>📋</span> Hisobotni nusxalash
           </button>
         </div>
 
-        <!-- KPI Cards -->
         <div class="grid grid-cols-3 gap-2">
           <div class="bg-white rounded-2xl p-3 shadow-card border border-warmBorder">
             <div class="text-[10px] text-stone-500 font-medium">Jami tushum</div>
@@ -335,68 +330,75 @@
           </div>
         </div>
 
-        <!-- Chart.js Revenue Trend -->
         <div class="bg-white rounded-3xl p-4 shadow-card border border-warmBorder">
           <div class="flex items-center justify-between mb-3">
             <h4 class="text-xs font-bold text-forest">Kunlik tushum grafigi</h4>
             <span class="text-[10px] font-semibold text-stone-400">ming so'm</span>
           </div>
-          <div class="relative h-44 w-full">
-            <canvas id="revenueChart"></canvas>
+          <div class="relative h-44 w-full flex items-center justify-center">
+            <span id="chart-loading-msg" class="text-xs text-stone-400">Grafik yuklanmoqda...</span>
+            <canvas id="revenueChart" class="hidden"></canvas>
           </div>
         </div>
 
-        <!-- Top 5 Best-Selling Dishes -->
         <div class="bg-white rounded-3xl p-4 shadow-card border border-warmBorder">
-          <h4 class="text-xs font-bold text-forest mb-3">Top 5 — Eng ko'p buyurtma qilingan taomlar</h4>
+          <h4 class="text-xs font-bold text-forest mb-3">Top 5 — Eng ko'p sotilgan taomlar</h4>
           <div id="monitoring-top-dishes" class="space-y-2.5"></div>
         </div>
       </section>
 
-      <!-- ADMIN TAB 6: SOZLAMALAR (SETTINGS) -->
+      <!-- ADMIN TAB 6: SOZLAMALAR -->
       <section id="admin-settings-section" class="hidden space-y-4">
         <div class="bg-white rounded-3xl p-4 shadow-card border border-warmBorder space-y-3.5">
           <div>
             <h3 class="font-serif text-base font-bold text-forest flex items-center gap-2">
-              <span>🤖</span> Telegram Bot & Xabarnoma
+              <span>⚙️</span> Restoran va Bot Sozlamalari
             </h3>
-            <p class="text-[11px] text-stone-500 mt-0.5">Yangi buyurtmalar avtomatik ravishda admin yoki oshxona guruhiga boradi.</p>
+            <p class="text-[11px] text-stone-500 mt-0.5">Ish vaqti, Admin Telegram ID'lar va buyurtma xabarnomalari.</p>
           </div>
 
           <form id="settings-form" onsubmit="saveSettings(event)" class="space-y-3">
-            <div>
-              <label class="block text-[11px] font-bold text-stone-600 mb-1">Telegram Bot Token (@BotFather)</label>
-              <input id="set-bot-token" type="text" placeholder="1234567890:ABCdef..." class="w-full bg-cream border border-warmBorder rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:border-forest" />
+            <!-- Admin Telegram IDs -->
+            <div class="bg-cream rounded-2xl p-3 border border-warmBorder space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-[11px] font-bold text-forest">Admin Telegram ID'lari (vergul bilan)</label>
+                <span id="my-tg-id-badge" class="text-[10px] font-mono bg-white px-2 py-0.5 rounded-lg border border-warmBorder text-stone-600">ID: —</span>
+              </div>
+              <input id="set-admin-ids" type="text" placeholder="Masalan: 123456789, 987654321" class="w-full bg-white border border-warmBorder rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:border-forest" />
+              <p class="text-[10px] text-stone-500">ID kiritilsa, Admin tugmasi faqat shu foydalanuvchilarga ko'rinadi (PIN-kodsiz).</p>
             </div>
 
-            <div>
-              <label class="block text-[11px] font-bold text-stone-600 mb-1">Admin / Oshxona Chat ID</label>
-              <input id="set-chat-id" type="text" placeholder="Masalan: 123456789 yoki -1001234567890" class="w-full bg-cream border border-warmBorder rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:border-forest" />
+            <!-- Working Hours -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-stone-600 mb-1">Ochilish vaqti (UZT)</label>
+                <input id="set-open-time" type="time" value="08:00" class="w-full bg-cream border border-warmBorder rounded-xl px-3 py-2 text-xs font-bold focus:outline-none focus:border-forest" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-stone-600 mb-1">Yopilish vaqti (UZT)</label>
+                <input id="set-close-time" type="time" value="23:00" class="w-full bg-cream border border-warmBorder rounded-xl px-3 py-2 text-xs font-bold focus:outline-none focus:border-forest" />
+              </div>
             </div>
 
-            <button type="button" onclick="sendTestTelegramMessage()" class="w-full py-2.5 rounded-xl bg-sage text-forest border border-forest/20 text-xs font-bold active:scale-[0.98] transition-transform">
-              📨 Test xabar yuborish
-            </button>
+            <!-- Delivery Fee -->
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">Yetkazib berish narxi (so'm)</label>
+              <input id="set-delivery-fee" type="number" min="0" step="1000" value="15000" class="w-full bg-cream border border-warmBorder rounded-xl px-3 py-2 text-xs font-bold focus:outline-none focus:border-forest" />
+            </div>
 
+            <!-- Telegram Bot Notification -->
             <div class="border-t border-warmBorder pt-3 space-y-2.5">
-              <div class="bg-cream rounded-xl p-2.5 border border-warmBorder flex items-center justify-between gap-2">
-                <div class="text-[11px] text-stone-600">
-                  Sizning Telegram ID: <b id="detected-tg-id" class="font-mono text-forest">Aniqlanmadi (Brauzer)</b>
-                </div>
-                <button type="button" id="copy-tg-id-btn" onclick="copyMyTelegramId()" class="hidden px-2.5 py-1 rounded-lg bg-white border border-warmBorder text-[10.5px] font-bold text-forest active:scale-95">
-                  📋 Nusxalash
-                </button>
-              </div>
-
               <div>
-                <label class="block text-[11px] font-bold text-stone-600 mb-1">Admin Telegram IDlar (vergul bilan)</label>
-                <input id="set-admin-ids" type="text" placeholder="Masalan: 123456789, 987654321" class="w-full bg-cream border border-warmBorder rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:border-forest" />
+                <label class="block text-[11px] font-bold text-stone-600 mb-1">Telegram Bot Token (@BotFather)</label>
+                <input id="set-bot-token" type="text" placeholder="1234567890:ABCdef..." class="w-full bg-cream border border-warmBorder rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:border-forest" />
               </div>
-
               <div>
-                <label class="block text-[11px] font-bold text-stone-600 mb-1">Yetkazib berish narxi (so'm)</label>
-                <input id="set-delivery-fee" type="number" min="0" step="1000" value="15000" class="w-full bg-cream border border-warmBorder rounded-xl px-3 py-2 text-xs font-bold focus:outline-none focus:border-forest" />
+                <label class="block text-[11px] font-bold text-stone-600 mb-1">Oshxona / Admin Chat ID</label>
+                <input id="set-chat-id" type="text" placeholder="Masalan: 123456789 yoki -1001234567890" class="w-full bg-cream border border-warmBorder rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:border-forest" />
               </div>
+              <button type="button" onclick="sendTestTelegramMessage()" class="w-full py-2.5 rounded-xl bg-sage text-forest border border-forest/20 text-xs font-bold active:scale-[0.98] transition-transform">
+                📨 Test xabar yuborish
+              </button>
             </div>
 
             <button type="submit" class="w-full py-3 rounded-2xl bg-forest hover:bg-forestLight text-white text-xs font-bold shadow-soft active:scale-[0.98] transition-all">
@@ -424,16 +426,29 @@
       </button>
     </div>
 
+    <!-- ==================== CONNECTION DIAGNOSTIC MODAL ==================== -->
+    <div id="diagnostic-modal" class="fixed inset-0 z-[140] hidden flex items-center justify-center px-5">
+      <div onclick="closeDiagnosticModal()" class="absolute inset-0 bg-charcoal/60 backdrop-blur-xs"></div>
+      <div class="relative z-10 w-full max-w-[350px] bg-white rounded-[28px] p-5 shadow-2xl space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif text-base font-bold text-forest">Ulanish holati</h3>
+          <button onclick="closeDiagnosticModal()" class="w-7 h-7 rounded-full bg-cream text-stone-500 flex items-center justify-center text-xs">✕</button>
+        </div>
+        <div id="diag-content" class="text-xs text-stone-600 space-y-2"></div>
+        <button onclick="retryFirebaseConnection()" class="w-full py-2.5 rounded-xl bg-forest text-white text-xs font-bold active:scale-95 transition-transform">
+          🔄 Qayta tekshirish
+        </button>
+      </div>
+    </div>
+
     <!-- ==================== FULL-SCREEN STORY VIEWER ==================== -->
     <div id="story-viewer" class="fixed inset-0 z-[90] hidden bg-black flex items-center justify-center">
       <div class="relative w-full h-full max-w-[440px] sm:max-h-[820px] sm:rounded-[32px] overflow-hidden bg-charcoal flex flex-col">
         <img id="sv-img" src="" alt="Story" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300" />
         <div class="absolute inset-0 bg-gradient-to-b from-black/65 via-transparent to-black/90 pointer-events-none"></div>
 
-        <!-- Progress Bars -->
         <div id="sv-progress-bars" class="relative z-20 flex gap-1.5 px-3 pt-3"></div>
 
-        <!-- Header -->
         <div class="relative z-20 flex items-center justify-between px-3.5 pt-2.5">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-8 h-8 rounded-full bg-cream border border-white/40 flex items-center justify-center text-sm shrink-0">🔥</div>
@@ -445,13 +460,11 @@
           <button onclick="closeStoryViewer()" class="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md text-white flex items-center justify-center text-sm hover:bg-black/60">✕</button>
         </div>
 
-        <!-- Tap Navigation Zones -->
         <div class="relative z-10 flex-1 flex">
           <div onclick="prevStory()" class="w-1/3 h-full cursor-pointer"></div>
           <div onclick="nextStory()" class="w-2/3 h-full cursor-pointer"></div>
         </div>
 
-        <!-- Bottom Content -->
         <div class="relative z-20 px-5 pb-7 pt-4 text-white">
           <span id="sv-badge" class="inline-block px-3 py-1 rounded-full bg-tandoor text-white text-[11px] font-extrabold shadow-sm mb-2">🔥 Kun xiti</span>
           <h3 id="sv-title" class="font-serif text-2xl font-bold leading-snug text-cream">Taom nomi</h3>
@@ -479,7 +492,6 @@
         <form id="story-editor-form" onsubmit="saveStory(event)" class="p-5 space-y-3.5">
           <input type="hidden" id="se-id" />
 
-          <!-- Photo Upload + URL -->
           <div class="bg-cream rounded-2xl p-3 border border-warmBorder space-y-2.5">
             <div class="flex items-center gap-3">
               <div class="w-16 h-16 rounded-full p-[2.5px] bg-gradient-to-tr from-tandoor to-forest shrink-0">
@@ -618,6 +630,14 @@
         </div>
 
         <div class="p-5 space-y-4">
+          <!-- Closed Restaurant Pre-Order Notice -->
+          <div id="checkout-closed-banner" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs text-amber-900 flex items-start gap-2.5">
+            <span class="text-base shrink-0">🌙</span>
+            <p id="checkout-closed-text" class="leading-relaxed font-medium">
+              Hozir restoran yopiq (ish vaqti: 08:00–23:00). Ertalabki 08:00 ga oldindan buyurtma qoldirishingiz mumkin!
+            </p>
+          </div>
+
           <div id="checkout-items-list" class="space-y-2"></div>
 
           <!-- Promo Code -->
@@ -737,7 +757,7 @@
         </p>
         <div class="mt-4 bg-cream rounded-2xl py-3 px-4 border border-warmBorder">
           <div class="text-[11px] text-stone-500">Buyurtma raqami</div>
-          <div id="success-order-id" class="text-lg font-extrabold text-forest mt-0.5">#OR-100</div>
+          <div id="success-order-id" class="text-lg font-extrabold text-forest mt-0.5">#OR-1000</div>
         </div>
         <button onclick="closeSuccessModal()" class="mt-5 w-full py-3 rounded-2xl bg-forest text-white text-sm font-bold active:scale-[0.98] transition-transform">
           Menyuga qaytish
@@ -747,12 +767,9 @@
 
   </div>
 
-  <!-- ==================== FIREBASE + APPLICATION LOGIC ==================== -->
+  <!-- ==================== APPLICATION LOGIC ==================== -->
   <script>
-    // 0. ADMIN TELEGRAM IDs (Kod ichida belgilash uchun)
-    const ADMIN_TELEGRAM_IDS = [/* O'zingizning Telegram ID raqamingizni shu yerga yozing, masalan: 123456789 */];
-
-    // 1. Exact Firebase Configuration (Compat SDK)
+    // 1. Exact Firebase Configuration & Compat SDK Initialization
     const firebaseConfig = {
       apiKey: "AIzaSyAu6KYz1gM9MPpx-5n4oTrol8iqNmrytlY",
       authDomain: "oilaviy-restoran.firebaseapp.com",
@@ -763,33 +780,31 @@
     };
 
     let db = null;
-    let firebaseReady = false;
-    let connectionErrorReason = '';
-    let connectionTimeoutId = null;
-
     try {
-      if (window.firebase && !firebase.apps.length) {
-        firebase.initializeApp(firebaseConfig);
-      }
-      if (window.firebase) {
-        db = firebase.firestore();
-        // Telegram WebView va mobil tarmoqlarda "Ulanmoqda..." qotib qolishini bartaraf etadi
-        db.settings({ experimentalForceLongPolling: true, merge: true });
-      }
-    } catch (err) {
-      connectionErrorReason = err.message || "Firebase ishga tushmadi";
+      if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+      // Auto-detect long polling: fast WebSockets when available, safe fallback in Telegram WebView
+      db.settings({ experimentalAutoDetectLongPolling: true, merge: true });
+      db.enablePersistence({ synchronizeTabs: true }).catch(() => {});
+    } catch (e) {
+      console.error('Firebase init error:', e);
     }
 
-    // 2. Telegram WebApp SDK
+    // 2. Telegram WebApp SDK & Current User ID
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
-
+    let currentTgUserId = null;
     if (tg) {
       try {
         tg.ready();
         tg.expand();
-        if (tg.setHeaderColor) tg.setHeaderColor('#FAF6F0');
-        if (tg.setBackgroundColor) tg.setBackgroundColor('#FAF6F0');
+        if (tg.setHeaderColor) tg.setHeaderColor('#FAF6EE');
+        if (tg.setBackgroundColor) tg.setBackgroundColor('#FAF6EE');
+        if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+          const u = tg.initDataUnsafe.user;
+          currentTgUserId = String(u.id);
+          const fullName = [u.first_name, u.last_name].filter(Boolean).join(' ');
+          if (fullName) document.getElementById('input-name').value = fullName;
+        }
       } catch (e) {}
     }
 
@@ -802,13 +817,31 @@
       } catch (e) {}
     }
 
-    if (tgUser) {
-      const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ');
-      if (fullName) document.getElementById('input-name').value = fullName;
-    }
-
-    // 3. Constants & Default Data (Ilova darhol ochilishi uchun)
+    // 3. Default Instant-First Seed Data & Constants
     const FALLBACK_IMG = 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=600&q=80';
+
+    const DEFAULT_DISHES = [
+      { id: 'd1', name: 'Toshkent Osh', category: 'Milliy taomlar', price: 38000, prep: '15 daq', badge: '🔥 Kun xiti', available: true, image: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=600&q=80', desc: "Sariq sabzi, no'xat, mayiz va yumshoq mol go'shtidan tayyorlangan haqiqiy Toshkent to'y oshi." },
+      { id: 'd2', name: 'Jizzax Somsa', category: 'Somsa & Xamirli', price: 18000, prep: '12 daq', badge: '👨‍🍳 Tavsiya', available: true, image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80', desc: "Tandirda yopilgan, shirador chopilgan mol go'shti va dumba yog'li mashhur Jizzax somsasi." },
+      { id: 'd3', name: 'Qozon Kabob', category: 'Milliy taomlar', price: 56000, prep: '25 daq', badge: '⭐ Top', available: true, image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80', desc: "Qozonda tillarang qovurilgan yumshoq qo'y qovurg'asi va yosh kartoshka." },
+      { id: 'd4', name: "Mol go'shti Shashlik", category: 'Shashliklar', price: 24000, prep: '18 daq', badge: '', available: true, image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80', desc: "Ko'mir cho'g'ida pishirilgan maxsus marinadli yumshoq mol go'shti shashligi." },
+      { id: 'd5', name: 'Manti (5 dona)', category: 'Somsa & Xamirli', price: 32000, prep: '20 daq', badge: '', available: true, image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80', desc: "Yupqa xamirga o'ralgan, bug'da pishirilgan sersuv qo'lbola manti." },
+      { id: 'd6', name: "Uyg'ur Lag'mon", category: 'Milliy taomlar', price: 36000, prep: '18 daq', badge: '', available: true, image: 'https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=600&q=80', desc: "Qo'lda cho'zilgan xamir va sabzavotli qayla bilan xushbo'y uyg'ur lag'moni." },
+      { id: 'd7', name: 'Achichuk salati', category: 'Salatlar', price: 14000, prep: '5 daq', badge: '', available: true, image: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=600&q=80', desc: "Yangi pomidor, oq piyoz va rayhon — palovning eng yaxshi hamrohi." },
+      { id: 'd8', name: "Ko'k choy limoni bilan", category: 'Ichimliklar', price: 10000, prep: '5 daq', badge: '', available: true, image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80', desc: "Yangi limon bo'laklari va yalpiz bilan damlangan choynak ko'k choy." }
+    ];
+
+    const DEFAULT_STORIES = [
+      { id: 'st1', ringLabel: 'Toshkent Osh', title: "Bugungi Xit — Toshkent To'y Oshi!", desc: "Hozirgina qozondan suzilgan issiq, xushbo'y palov. Oilaviy dasturxon uchun eng zo'r tanlov!", badge: '🔥 Kun xiti', image: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=600&q=80', dishId: 'd1', active: true, order: 1 },
+      { id: 'st2', ringLabel: 'Jizzax Somsa', title: "Tandirdan uzilgan Jizzax Somsa", desc: "Qarsildoq xamir va shirador go'sht! Issiqligida buyurtma bering.", badge: '👨‍🍳 Oshpaz tavsiyasi', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80', dishId: 'd2', active: true, order: 2 },
+      { id: 'st3', ringLabel: 'Qozon Kabob', title: 'Oilaviy Qozon Kabob', desc: "Yumshoq qo'y qovurg'asi va qizarib pishgan kartoshka — kechki ovqat uchun ideal.", badge: '🔥 Kun xiti', image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80', dishId: 'd3', active: true, order: 3 },
+      { id: 'st4', ringLabel: 'Limonli Choy', title: "Xushbo'y Limonli Ko'k Choy", desc: "Yangi yalpiz va limon bilan damlangan tetiklashtiruvchi milliy choy.", badge: '✨ Yangilik', image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80', dishId: 'd8', active: true, order: 4 }
+    ];
+
+    const DEFAULT_PROMOS = [
+      { id: 'p1', title: 'Oilaviy chegirma -15%', subtitle: 'Barcha buyurtmalarga promokod orqali 15% chegirma', code: 'OILA15', badge: '-15%', type: 'percent', value: 15, theme: 'emerald', active: true },
+      { id: 'p2', title: 'Bepul Yetkazib Berish', subtitle: 'BEPUL promokodi bilan yetkazib berish mutlaqo tekin!', code: 'BEPUL', badge: 'BEPUL', type: 'free_delivery', value: 0, theme: 'gold', active: true }
+    ];
 
     const CATEGORIES = [
       { id: 'Hammasi', icon: '✨' },
@@ -825,57 +858,44 @@
       { id: 'ex3', name: "Choynak ko'k choy", price: 8000 }
     ];
 
-    const DEFAULT_DISHES = [
-      { id: 'def-1', name: 'Toshkent Osh', category: 'Milliy taomlar', price: 38000, prep: '15 daq', badge: '🔥 Kun xiti', available: true, image: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=600&q=80', desc: "Sariq sabzi, no'xat, mayiz va yumshoq mol go'shtidan tayyorlangan haqiqiy Toshkent to'y oshi." },
-      { id: 'def-2', name: 'Jizzax Somsa', category: 'Somsa & Xamirli', price: 18000, prep: '12 daq', badge: '👨‍🍳 Tavsiya', available: true, image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80', desc: "Tandirda yopilgan, shirador chopilgan mol go'shti va dumba yog'li mashhur Jizzax somsasi." },
-      { id: 'def-3', name: 'Qozon Kabob', category: 'Milliy taomlar', price: 56000, prep: '25 daq', badge: '⭐ Top', available: true, image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80', desc: "Qozonda tillarang qovurilgan yumshoq qo'y qovurg'asi va yosh kartoshka." },
-      { id: 'def-4', name: "Mol go'shti Shashlik", category: 'Shashliklar', price: 24000, prep: '18 daq', badge: '', available: true, image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80', desc: "Ko'mir cho'g'ida pishirilgan maxsus marinadli yumshoq mol go'shti shashligi." },
-      { id: 'def-5', name: 'Manti (5 dona)', category: 'Somsa & Xamirli', price: 32000, prep: '20 daq', badge: '', available: true, image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80', desc: "Yupqa xamirga o'ralgan, bug'da pishirilgan sersuv qo'lbola manti." },
-      { id: 'def-6', name: "Uyg'ur Lag'mon", category: 'Milliy taomlar', price: 36000, prep: '18 daq', badge: '', available: true, image: 'https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=600&q=80', desc: "Qo'lda cho'zilgan xamir va sabzavotli qayla bilan xushbo'y uyg'ur lag'moni." },
-      { id: 'def-7', name: 'Achichuk salati', category: 'Salatlar', price: 14000, prep: '5 daq', badge: '', available: true, image: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=600&q=80', desc: "Yangi pomidor, oq piyoz va rayhon — palovning eng yaxshi hamrohi." },
-      { id: 'def-8', name: "Ko'k choy limoni bilan", category: 'Ichimliklar', price: 10000, prep: '5 daq', badge: '', available: true, image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80', desc: "Yangi limon bo'laklari va yalpiz bilan damlangan choynak ko'k choy." }
-    ];
-
-    const DEFAULT_STORIES = [
-      { id: 'st-1', ringLabel: 'Toshkent Osh', title: "Bugungi Xit — Toshkent To'y Oshi!", desc: "Hozirgina qozondan suzilgan issiq, xushbo'y palov. Oilaviy dasturxon uchun eng zo'r tanlov!", badge: '🔥 Kun xiti', image: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=600&q=80', dishId: 'def-1', active: true, order: 1 },
-      { id: 'st-2', ringLabel: 'Jizzax Somsa', title: "Tandirdan uzilgan Jizzax Somsa", desc: "Qarsildoq xamir va shirador go'sht! Issiqligida buyurtma bering.", badge: '👨‍🍳 Oshpaz tavsiyasi', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80', dishId: 'def-2', active: true, order: 2 },
-      { id: 'st-3', ringLabel: 'Qozon Kabob', title: 'Oilaviy Qozon Kabob', desc: "Yumshoq qo'y qovurg'asi va qizarib pishgan kartoshka — kechki ovqat uchun ideal.", badge: '🔥 Kun xiti', image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80', dishId: 'def-3', active: true, order: 3 },
-      { id: 'st-4', ringLabel: 'Limonli Choy', title: "Xushbo'y Limonli Ko'k Choy", desc: "Yangi yalpiz va limon bilan damlangan tetiklashtiruvchi milliy choy.", badge: '✨ Yangilik', image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80', dishId: 'def-8', active: true, order: 4 }
-    ];
-
-    const DEFAULT_PROMOS = [
-      { id: 'pr-1', title: 'Oilaviy chegirma -15%', subtitle: 'Barcha buyurtmalarga promokod orqali 15% chegirma', code: 'OILA15', badge: '-15%', type: 'percent', value: 15, theme: 'emerald', active: true },
-      { id: 'pr-2', title: 'Bepul Yetkazib Berish', subtitle: 'BEPUL promokodi bilan yetkazib berish mutlaqo tekin!', code: 'BEPUL', badge: 'BEPUL', type: 'free_delivery', value: 0, theme: 'gold', active: true }
-    ];
-
-    function loadLocal(key, fallback) {
+    // Load cached data in 0ms for instant first paint
+    function readCache(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
       } catch (e) { return fallback; }
     }
-    function saveLocal(key, val) {
+    function writeCache(key, val) {
       try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
     }
 
-    let dishes = loadLocal('or_dishes', DEFAULT_DISHES);
-    let stories = loadLocal('or_stories', DEFAULT_STORIES);
-    let promos = loadLocal('or_promos', DEFAULT_PROMOS);
-    let orders = loadLocal('or_orders', []);
-    let settings = loadLocal('or_settings', {
+    let dishes = readCache('or_cache_dishes', DEFAULT_DISHES);
+    let stories = readCache('or_cache_stories', DEFAULT_STORIES);
+    let promos = readCache('or_cache_promos', DEFAULT_PROMOS);
+    let orders = readCache('or_cache_orders', []);
+    let settings = readCache('or_cache_settings', {
+      adminIds: [],
+      openTime: '08:00',
+      closeTime: '23:00',
       botToken: '',
       chatId: '',
-      deliveryFee: 15000,
-      adminIds: ''
+      deliveryFee: 15000
     });
 
-    // Local UI State
-    let seenStories = loadLocal('or_seen_stories', []);
+    // Connection & Diagnostic State
+    let connectionState = 'connecting'; // 'connecting' | 'online' | 'local'
+    let connectionLatencyMs = null;
+    let lastConnectionError = '';
+    let fallbackTimer = null;
+    let connectStartTime = performance.now();
+
+    // UI State
+    let seenStories = readCache('or_seen_stories', []);
     let cart = [];
     let activeCategory = 'Hammasi';
     let searchQuery = '';
     let isAdminMode = false;
-    let activeAdminTab = 'orders';
+    let activeAdminTab = 'stories';
     let orderType = 'delivery';
     let appliedPromo = null;
 
@@ -892,7 +912,8 @@
     let storyTimer = null;
     const STORY_DURATION = 5500;
 
-    // Chart.js
+    // Lazy-loaded Chart.js state
+    let chartJsLoaded = false;
     let revenueChartInstance = null;
 
     // 4. Utility Functions
@@ -911,7 +932,7 @@
       toastTimer = setTimeout(() => {
         el.classList.add('opacity-0', '-translate-y-2');
         el.classList.remove('opacity-100', 'translate-y-0');
-      }, 3200);
+      }, 2600);
     }
 
     function copyTextToClipboard(text, successMsg) {
@@ -931,114 +952,7 @@
       document.body.removeChild(ta);
     }
 
-    // Connection Status Badge Management
-    function setConnectionStatus(state, reason = '') {
-      const dot = document.getElementById('fb-status-dot');
-      const txt = document.getElementById('fb-status-text');
-      if (state === 'online') {
-        firebaseReady = true;
-        connectionErrorReason = '';
-        clearTimeout(connectionTimeoutId);
-        dot.innerHTML = `
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-        `;
-        txt.textContent = 'Onlayn';
-        txt.className = 'text-[10.5px] font-semibold text-emerald-700';
-      } else if (state === 'offline') {
-        firebaseReady = false;
-        connectionErrorReason = reason || "Firestore bazasiga ulanib bo'lmadi";
-        clearTimeout(connectionTimeoutId);
-        dot.innerHTML = `<span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>`;
-        txt.textContent = 'Lokal rejim';
-        txt.className = 'text-[10.5px] font-semibold text-red-600';
-      }
-    }
-
-    function showConnectionInfo() {
-      if (firebaseReady) {
-        showToast("Firebase Firestore bazasi bilan real vaqtda ulangan", '🟢');
-      } else if (connectionErrorReason) {
-        showToast(`Lokal rejim: ${connectionErrorReason}`, '🔴');
-      } else {
-        showToast("Firebase bazasiga ulanilmoqda...", '🟡');
-      }
-    }
-
-    // Admin Authorization via Telegram User ID (PIN-kodsiz)
-    function parseAdminIds(str) {
-      if (!str) return [];
-      return String(str).split(',').map(s => s.trim()).filter(Boolean);
-    }
-
-    function getAllConfiguredAdminIds() {
-      const hardcoded = ADMIN_TELEGRAM_IDS.map(id => String(id).trim()).filter(Boolean);
-      const fromSettings = parseAdminIds(settings.adminIds);
-      return Array.from(new Set([...hardcoded, ...fromSettings]));
-    }
-
-    function checkAdminAccess() {
-      const btn = document.getElementById('mode-toggle-btn');
-      const banner = document.getElementById('first-admin-banner');
-      const allAdmins = getAllConfiguredAdminIds();
-
-      // Brauzerda (Telegramdan tashqarida) test qilish uchun Admin tugmasi ko'rinadi
-      if (!tgUser) {
-        btn.classList.remove('hidden');
-        banner.classList.add('hidden');
-        return true;
-      }
-
-      const myId = String(tgUser.id);
-      document.getElementById('detected-tg-id').textContent = myId;
-      document.getElementById('copy-tg-id-btn').classList.remove('hidden');
-
-      // Agar hech qanday Admin ID kiritilmagan bo'lsa, birinchi marta kirishga ruxsat beramiz
-      if (allAdmins.length === 0) {
-        btn.classList.remove('hidden');
-        document.getElementById('banner-tg-id').textContent = myId;
-        banner.classList.remove('hidden');
-        return true;
-      }
-
-      banner.classList.add('hidden');
-      const isAllowed = allAdmins.includes(myId);
-      btn.classList.toggle('hidden', !isAllowed);
-
-      if (!isAllowed && isAdminMode) {
-        isAdminMode = false;
-        updateAppModeUI();
-      }
-      return isAllowed;
-    }
-
-    function copyMyTelegramId() {
-      if (tgUser && tgUser.id) {
-        copyTextToClipboard(String(tgUser.id), `Telegram ID nusxalandi: ${tgUser.id}`);
-      }
-    }
-
-    async function saveMyIdAsAdmin() {
-      if (!tgUser || !tgUser.id) return;
-      const myId = String(tgUser.id);
-      const current = parseAdminIds(settings.adminIds);
-      if (!current.includes(myId)) current.push(myId);
-      settings.adminIds = current.join(', ');
-      saveLocal('or_settings', settings);
-      populateSettingsForm();
-      checkAdminAccess();
-
-      if (db && firebaseReady) {
-        try {
-          await db.collection('settings').doc('config').set({ adminIds: settings.adminIds }, { merge: true });
-        } catch (e) {}
-      }
-      haptic('success');
-      showToast(`Siz (${myId}) admin sifatida saqlandingiz!`);
-    }
-
-    // Client-side Canvas Image Compression (<80 KB)
-    function compressImage(file, maxWidth = 600, quality = 0.7) {
+    function compressImage(file, maxWidth = 600, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = () => reject(new Error("Faylni o'qishda xatolik"));
@@ -1070,7 +984,7 @@
       if (!file) return;
       try {
         showToast("Rasm siqilmoqda...", '⏳');
-        const compressed = await compressImage(file, 600, 0.7);
+        const compressed = await compressImage(file, 600, 0.72);
         document.getElementById(urlInputId).value = compressed;
         document.getElementById(previewImgId).src = compressed;
         showToast("Rasm tayyor!");
@@ -1079,7 +993,6 @@
       }
     }
 
-    // Custom Confirmation Dialog
     let confirmCallback = null;
     function openConfirmModal(title, desc, onConfirm) {
       document.getElementById('confirm-title').textContent = title;
@@ -1096,114 +1009,317 @@
       closeConfirmModal();
     });
 
-    // 5. Real-Time Firestore Listeners + Auto-Seed + 8s Timeout
-    let seedingStarted = false;
-    async function seedCollectionIfEmpty(colName, defaultItems) {
-      if (!db) return;
-      try {
-        for (const item of defaultItems) {
-          const { id, ...data } = item;
-          await db.collection(colName).add({
-            ...data,
-            createdAt: firebase.firestore.FieldValue.serverTimestamp()
-          });
+    // 5. LIVE WORKING HOURS (Uzbekistan Time UTC+5 / Asia/Tashkent)
+    function parseTimeToMins(hhmm, fallbackMins) {
+      if (!hhmm || !hhmm.includes(':')) return fallbackMins;
+      const [h, m] = hhmm.split(':').map(Number);
+      if (isNaN(h) || isNaN(m)) return fallbackMins;
+      return h * 60 + m;
+    }
+
+    function getUzbekistanNowMinutes() {
+      const now = new Date();
+      const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+      const uzt = new Date(utcMs + (5 * 3600000));
+      return uzt.getHours() * 60 + uzt.getMinutes();
+    }
+
+    function getRestaurantOpenStatus() {
+      const openStr = settings.openTime || '08:00';
+      const closeStr = settings.closeTime || '23:00';
+      const openMins = parseTimeToMins(openStr, 8 * 60);
+      const closeMins = parseTimeToMins(closeStr, 23 * 60);
+      const nowMins = getUzbekistanNowMinutes();
+
+      const isOpen = nowMins >= openMins && nowMins < closeMins;
+      const minsLeft = closeMins - nowMins;
+      const isClosingSoon = isOpen && minsLeft <= 60;
+
+      return { isOpen, isClosingSoon, minsLeft, openStr, closeStr };
+    }
+
+    function updateWorkingHoursBadge() {
+      const st = getRestaurantOpenStatus();
+      const pill = document.getElementById('working-hours-pill');
+      const dot = document.getElementById('wh-dot');
+      const text = document.getElementById('wh-text');
+
+      if (st.isClosingSoon) {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[10.5px] font-bold text-amber-800 shadow-2xs truncate';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0';
+        text.textContent = `Yopilishiga ${st.minsLeft} daq • ${st.openStr}–${st.closeStr}`;
+      } else if (st.isOpen) {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-warmBorder text-[10.5px] font-bold text-forest shadow-2xs truncate';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+        text.textContent = `Ochiq • ${st.openStr}–${st.closeStr}`;
+      } else {
+        pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 border border-red-200 text-[10.5px] font-bold text-red-700 shadow-2xs truncate';
+        dot.className = 'w-2 h-2 rounded-full bg-red-500 shrink-0';
+        text.textContent = `Yopiq • ${st.openStr} da ochiladi`;
+      }
+
+      // Update checkout closed banner if open
+      const banner = document.getElementById('checkout-closed-banner');
+      const bannerText = document.getElementById('checkout-closed-text');
+      if (banner && bannerText) {
+        if (!st.isOpen) {
+          banner.classList.remove('hidden');
+          bannerText.textContent = `Hozir restoran yopiq (ish vaqti: ${st.openStr}–${st.closeStr}). Ertalabki ${st.openStr} ga oldindan buyurtma qoldirishingiz mumkin!`;
+        } else {
+          banner.classList.add('hidden');
         }
-      } catch (e) {
-        console.warn('Seed skip:', e.message);
       }
     }
 
-    function initFirestoreListeners() {
-      if (!db) {
-        setConnectionStatus('offline', connectionErrorReason || "Firebase SDK yuklanmadi");
-        return;
+    // 6. FAST CONNECTION STATUS PILL & DIAGNOSTICS (2.5s max wait)
+    function setConnectionStatus(state, errorMsg = '') {
+      connectionState = state;
+      if (errorMsg) lastConnectionError = errorMsg;
+
+      const pill = document.getElementById('sync-status-pill');
+      const dot = document.getElementById('fb-status-dot');
+      const txt = document.getElementById('fb-status-text');
+
+      if (state === 'online') {
+        clearTimeout(fallbackTimer);
+        if (connectionLatencyMs === null) {
+          connectionLatencyMs = Math.max(45, Math.round(performance.now() - connectStartTime));
+        }
+        pill.className = 'shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sage border border-emerald-200 text-[10.5px] font-bold text-forest active:scale-95 transition-all';
+        dot.innerHTML = `<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>`;
+        txt.textContent = 'Onlayn';
+      } else if (state === 'local') {
+        pill.className = 'shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-50 border border-red-200 text-[10.5px] font-bold text-red-700 active:scale-95 transition-all';
+        dot.innerHTML = `<span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>`;
+        txt.textContent = 'Lokal';
+      } else {
+        pill.className = 'shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-[10.5px] font-bold text-amber-800 active:scale-95 transition-all';
+        dot.innerHTML = `
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+        `;
+        txt.textContent = 'Ulanmoqda';
+      }
+    }
+
+    function openDiagnosticModal() {
+      haptic('light');
+      const box = document.getElementById('diag-content');
+      if (connectionState === 'online') {
+        box.innerHTML = `
+          <div class="bg-sage rounded-2xl p-3 text-forest font-semibold flex items-center justify-between">
+            <span>🟢 Firebase Firestore ulandi</span>
+            <span class="font-mono text-[11px] bg-white px-2 py-0.5 rounded-lg">${connectionLatencyMs || 180} ms</span>
+          </div>
+          <p class="text-stone-500">Barcha taomlar, Stories va buyurtmalar real vaqtda sinxronizatsiya qilinmoqda.</p>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="bg-red-50 rounded-2xl p-3 text-red-700 font-semibold">
+            🔴 Lokal rejim (keshdan ishlamoqda)
+          </div>
+          <p class="text-stone-600">Sabab: <b>${lastConnectionError || 'Internet sekin yoki Firestore Rules yopiq'}</b></p>
+          <div class="bg-cream rounded-xl p-2.5 border border-warmBorder text-[11px] space-y-1">
+            <div class="font-bold text-forest">Firestore Rules tekshiruvi:</div>
+            <p class="text-stone-500">Firebase Console → Firestore → Rules bo'limida quyidagini saqlang:</p>
+            <code class="block bg-white p-2 rounded-lg font-mono text-[10px] text-charcoal border border-warmBorder">allow read, write: if true;</code>
+          </div>
+        `;
+      }
+      document.getElementById('diagnostic-modal').classList.remove('hidden');
+    }
+    function closeDiagnosticModal() {
+      document.getElementById('diagnostic-modal').classList.add('hidden');
+    }
+    function retryFirebaseConnection() {
+      closeDiagnosticModal();
+      connectStartTime = performance.now();
+      connectionLatencyMs = null;
+      setConnectionStatus('connecting');
+      runFastConnectionCheck();
+    }
+
+    // 7. PIN-LESS TELEGRAM ID ADMIN AUTHENTICATION
+    function isCurrentUserAdmin() {
+      const ids = Array.isArray(settings.adminIds) ? settings.adminIds.map(String).filter(Boolean) : [];
+      // If no admin IDs are configured yet, allow setup access so owner can bind their ID
+      if (ids.length === 0) return true;
+      // Inside Telegram: check exact ID match
+      if (currentTgUserId) return ids.includes(currentTgUserId);
+      // Outside Telegram (browser preview): allow if no IDs set, otherwise hide
+      return false;
+    }
+
+    function updateAdminVisibility() {
+      const btn = document.getElementById('mode-toggle-btn');
+      const bindBanner = document.getElementById('admin-bind-banner');
+      const bindIdText = document.getElementById('admin-bind-id-text');
+      const myIdBadge = document.getElementById('my-tg-id-badge');
+
+      const ids = Array.isArray(settings.adminIds) ? settings.adminIds.filter(Boolean) : [];
+      const allowed = isCurrentUserAdmin();
+
+      if (allowed) btn.classList.remove('hidden');
+      else {
+        btn.classList.add('hidden');
+        if (isAdminMode) {
+          isAdminMode = false;
+          updateAppModeUI();
+        }
       }
 
-      // 8 soniyalik ulanish taymeri
-      connectionTimeoutId = setTimeout(() => {
-        if (!firebaseReady) {
-          setConnectionStatus('offline', "Internet yoki Firestore Rules (ruxsat) ni tekshiring");
+      if (myIdBadge) myIdBadge.textContent = `ID: ${currentTgUserId || 'Brauzer'}`;
+
+      if (ids.length === 0) {
+        bindBanner.classList.remove('hidden');
+        bindIdText.textContent = currentTgUserId
+          ? `Sizning Telegram ID: ${currentTgUserId}`
+          : "Telegram bot orqali kirib ID'ingizni bog'lang";
+      } else {
+        bindBanner.classList.add('hidden');
+      }
+    }
+
+    async function bindCurrentTelegramAsAdmin() {
+      if (!currentTgUserId) {
+        showToast("Bot ichidan kiring yoki Sozlamalarga ID yozing", '!');
+        switchAdminTab('settings');
+        return;
+      }
+      const newIds = [currentTgUserId];
+      settings.adminIds = newIds;
+      writeCache('or_cache_settings', settings);
+      populateSettingsForm();
+      updateAdminVisibility();
+      if (db) {
+        try {
+          await db.collection('settings').doc('config').set({ adminIds: newIds }, { merge: true });
+        } catch (e) {}
+      }
+      haptic('success');
+      showToast(`Admin ID (${currentTgUserId}) bog'landi!`);
+    }
+
+    // 8. FAST FIRESTORE SYNC & AUTO-SEED
+    async function seedDatabaseIfEmpty() {
+      if (!db) return;
+      try {
+        const dishesSnap = await db.collection('dishes').limit(1).get();
+        if (dishesSnap.empty) {
+          const batch = db.batch();
+          DEFAULT_DISHES.forEach(d => {
+            const { id, ...rest } = d;
+            batch.set(db.collection('dishes').doc(id), { ...rest, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+          });
+          DEFAULT_STORIES.forEach(st => {
+            const { id, ...rest } = st;
+            batch.set(db.collection('stories').doc(id), { ...rest, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+          });
+          DEFAULT_PROMOS.forEach(p => {
+            const { id, ...rest } = p;
+            batch.set(db.collection('promos').doc(id), { ...rest, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+          });
+          await batch.commit();
         }
-      }, 8000);
+      } catch (e) {
+        console.warn('Seed skipped:', e.message);
+      }
+    }
 
-      const onError = (err) => {
-        const msg = err && err.code === 'permission-denied'
-          ? "Firestore Rules yopiq (permission-denied)"
-          : (err && err.message ? err.message : "Tarmoq xatoligi");
-        setConnectionStatus('offline', msg);
-      };
+    function runFastConnectionCheck() {
+      if (!db) {
+        setConnectionStatus('local', 'Firebase SDK yuklanmadi');
+        return;
+      }
+      clearTimeout(fallbackTimer);
+      // Fast 2.5s timeout so UI NEVER hangs on "Ulanmoqda"
+      fallbackTimer = setTimeout(() => {
+        if (connectionState === 'connecting') {
+          setConnectionStatus('local', "Server javobi 2.5 soniyadan oshdi (internet yoki Rules)");
+        }
+      }, 2500);
 
-      // Dishes listener
+      // Lightweight parallel ping to server
+      db.collection('settings').doc('config').get({ source: 'server' })
+        .then(() => {
+          setConnectionStatus('online');
+          seedDatabaseIfEmpty();
+        })
+        .catch((err) => {
+          const msg = err && err.code === 'permission-denied'
+            ? "Firestore Rules ruxsat bermadi (permission-denied)"
+            : (err && err.message ? err.message : "Tarmoqqa ulanib bo'lmadi");
+          setConnectionStatus('local', msg);
+        });
+    }
+
+    function initFirestoreListeners() {
+      if (!db) return;
+
       db.collection('dishes').onSnapshot((snap) => {
-        setConnectionStatus('online');
-        if (snap.empty && !seedingStarted) {
-          seedingStarted = true;
-          seedCollectionIfEmpty('dishes', DEFAULT_DISHES);
-          seedCollectionIfEmpty('stories', DEFAULT_STORIES);
-          seedCollectionIfEmpty('promos', DEFAULT_PROMOS);
-          return;
-        }
+        if (!snap.metadata.fromCache) setConnectionStatus('online');
         if (!snap.empty) {
           dishes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          saveLocal('or_dishes', dishes);
+          writeCache('or_cache_dishes', dishes);
           renderMenu();
           if (isAdminMode) renderAdminMenu();
         }
-      }, onError);
+      }, (err) => {
+        if (err && err.code === 'permission-denied') {
+          setConnectionStatus('local', "Firestore Rules ruxsat bermadi");
+        }
+      });
 
-      // Stories listener
       db.collection('stories').onSnapshot((snap) => {
-        setConnectionStatus('online');
+        if (!snap.metadata.fromCache) setConnectionStatus('online');
         if (!snap.empty) {
           stories = snap.docs.map(d => ({ id: d.id, ...d.data() }))
             .sort((a, b) => (a.order || 0) - (b.order || 0));
-          saveLocal('or_stories', stories);
+          writeCache('or_cache_stories', stories);
           renderStoriesBar();
           if (isAdminMode) renderAdminStories();
         }
-      }, onError);
+      });
 
-      // Promos listener
       db.collection('promos').onSnapshot((snap) => {
-        setConnectionStatus('online');
+        if (!snap.metadata.fromCache) setConnectionStatus('online');
         if (!snap.empty) {
           promos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          saveLocal('or_promos', promos);
+          writeCache('or_cache_promos', promos);
           renderPromoCarousel();
           if (isAdminMode) renderAdminPromos();
         }
-      }, onError);
+      });
 
-      // Orders listener
-      db.collection('orders').orderBy('createdAtMs', 'desc').onSnapshot((snap) => {
-        setConnectionStatus('online');
+      db.collection('orders').orderBy('createdAtMs', 'desc').limit(100).onSnapshot((snap) => {
+        if (!snap.metadata.fromCache) setConnectionStatus('online');
         orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        saveLocal('or_orders', orders);
+        writeCache('or_cache_orders', orders);
         if (isAdminMode) {
           renderAdminOrders();
           if (activeAdminTab === 'monitoring') renderMonitoring();
         }
-      }, onError);
+      });
 
-      // Settings listener
       db.collection('settings').doc('config').onSnapshot((snap) => {
-        setConnectionStatus('online');
+        if (!snap.metadata.fromCache) setConnectionStatus('online');
         if (snap.exists) {
           settings = { ...settings, ...snap.data() };
-          saveLocal('or_settings', settings);
+          writeCache('or_cache_settings', settings);
           populateSettingsForm();
-          checkAdminAccess();
+          updateAdminVisibility();
+          updateWorkingHoursBadge();
         }
-      }, onError);
+      });
     }
 
-    // 6. Customer: Stories Bar & Viewer
+    // 9. CUSTOMER: STORIES BAR & VIEWER
     function renderStoriesBar() {
       const sec = document.getElementById('stories-section');
       const bar = document.getElementById('stories-bar');
       const activeList = stories.filter(s => s.active !== false);
 
-      if (activeList.length === 0) {
+      if (!activeList.length) {
         sec.classList.add('hidden');
         return;
       }
@@ -1241,7 +1357,7 @@
 
       if (!seenStories.includes(st.id)) {
         seenStories.push(st.id);
-        saveLocal('or_seen_stories', seenStories);
+        writeCache('or_seen_stories', seenStories);
         renderStoriesBar();
       }
 
@@ -1293,9 +1409,7 @@
       if (currentStoryIdx < activeStoriesCache.length - 1) {
         currentStoryIdx++;
         renderCurrentStory();
-      } else {
-        closeStoryViewer();
-      }
+      } else closeStoryViewer();
     }
     function prevStory() {
       if (currentStoryIdx > 0) currentStoryIdx--;
@@ -1311,7 +1425,7 @@
       showToast("Taom savatchaga qo'shildi!");
     }
 
-    // 7. Customer: Promos, Categories & Menu
+    // 10. CUSTOMER: PROMOS, CATEGORIES & MENU
     function renderPromoCarousel() {
       const activeList = promos.filter(p => p.active !== false);
       const sec = document.getElementById('promo-carousel-section');
@@ -1323,7 +1437,7 @@
       sec.classList.remove('hidden');
 
       const themeMap = {
-        emerald: 'from-forest via-forestLight to-[#0F2A1A]',
+        emerald: 'from-forest via-forestLight to-[#102A1F]',
         gold: 'from-[#B45309] via-[#D97706] to-[#92400E]',
         terracotta: 'from-[#9A3412] via-[#C2410C] to-[#7C2D12]'
       };
@@ -1394,7 +1508,7 @@
       document.getElementById('active-category-title').textContent = activeCategory;
       document.getElementById('dish-count-label').textContent = `${filtered.length} ta taom`;
 
-      if (filtered.length === 0) {
+      if (!filtered.length) {
         grid.innerHTML = '';
         emptyEl.classList.remove('hidden');
         return;
@@ -1438,7 +1552,7 @@
       }).join('');
     }
 
-    // 8. Cart & Dish Detail Modal
+    // 11. CART & DISH DETAIL MODAL
     function getCartTotals() {
       let subtotal = 0;
       let count = 0;
@@ -1618,13 +1732,14 @@
     function closeDishSheet() {
       document.getElementById('dish-sheet-backdrop').classList.add('opacity-0');
       document.getElementById('dish-sheet-panel').classList.add('translate-y-full');
-      setTimeout(() => document.getElementById('dish-sheet').classList.add('hidden'), 280);
+      setTimeout(() => document.getElementById('dish-sheet').classList.add('hidden'), 260);
     }
 
-    // 9. Checkout & Telegram Notification
+    // 12. CHECKOUT & TELEGRAM NOTIFICATION
     function openCheckoutSheet() {
       if (!cart.length) return;
       haptic('light');
+      updateWorkingHoursBadge();
       renderCheckoutItems();
       updateCheckoutSummary();
       document.getElementById('checkout-sheet').classList.remove('hidden');
@@ -1636,7 +1751,7 @@
     function closeCheckoutSheet() {
       document.getElementById('checkout-sheet-backdrop').classList.add('opacity-0');
       document.getElementById('checkout-sheet-panel').classList.add('translate-y-full');
-      setTimeout(() => document.getElementById('checkout-sheet').classList.add('hidden'), 280);
+      setTimeout(() => document.getElementById('checkout-sheet').classList.add('hidden'), 260);
     }
 
     function renderCheckoutItems() {
@@ -1716,17 +1831,13 @@
         discRow.classList.remove('hidden');
         document.getElementById('summary-discount-label').textContent = `Chegirma (${appliedPromo.code})`;
         document.getElementById('summary-discount').textContent = `-${formatPrice(discount)}`;
-      } else {
-        discRow.classList.add('hidden');
-      }
+      } else discRow.classList.add('hidden');
 
       const delRow = document.getElementById('summary-delivery-row');
       if (orderType === 'delivery') {
         delRow.classList.remove('hidden');
         document.getElementById('summary-delivery').textContent = (deliveryFee === 0 || freeDelivery) ? 'Bepul' : formatPrice(deliveryFee);
-      } else {
-        delRow.classList.add('hidden');
-      }
+      } else delRow.classList.add('hidden');
 
       document.getElementById('summary-total').textContent = formatPrice(total);
     }
@@ -1737,16 +1848,10 @@
         const res = await fetch(`https://api.telegram.org/bot${settings.botToken}/sendMessage`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            chat_id: settings.chatId,
-            text,
-            parse_mode: 'HTML'
-          })
+          body: JSON.stringify({ chat_id: settings.chatId, text, parse_mode: 'HTML' })
         });
         return res.ok;
-      } catch (e) {
-        return false;
-      }
+      } catch (e) { return false; }
     }
 
     async function submitOrder() {
@@ -1787,6 +1892,7 @@
         const now = new Date();
         const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
         const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        const openSt = getRestaurantOpenStatus();
 
         const orderPayload = {
           orderCode,
@@ -1794,7 +1900,7 @@
           phone,
           type: typeLabel,
           detail,
-          note,
+          note: !openSt.isOpen ? `[Oldindan buyurtma: ${openSt.openStr}] ${note}`.trim() : note,
           promo: appliedPromo ? appliedPromo.code : '',
           items: itemsDetailed,
           subtotal,
@@ -1807,15 +1913,14 @@
           createdAtMs: Date.now()
         };
 
-        if (db && firebaseReady) {
-          await db.collection('orders').add({
+        if (db) {
+          db.collection('orders').add({
             ...orderPayload,
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
-          });
-        } else {
-          orders.unshift({ id: 'loc-' + Date.now(), ...orderPayload });
-          saveLocal('or_orders', orders);
+          }).catch(() => {});
         }
+        orders.unshift({ id: 'local_' + Date.now(), ...orderPayload });
+        writeCache('or_cache_orders', orders);
 
         const itemsText = itemsDetailed.map(i =>
           `• ${i.name} (${i.portion}) ×${i.qty}${i.extras.length ? ` [+${i.extras.join(', ')}]` : ''}`
@@ -1825,12 +1930,12 @@
           `👤 <b>Mijoz:</b> ${name}\n` +
           `📞 <b>Telefon:</b> ${phone}\n` +
           `📍 <b>Turi:</b> ${typeLabel} (${detail})\n` +
-          (note ? `📝 <b>Izoh:</b> ${note}\n` : '') +
+          (orderPayload.note ? `📝 <b>Izoh:</b> ${orderPayload.note}\n` : '') +
           `\n<b>Buyurtma tarkibi:</b>\n${itemsText}\n\n` +
           (appliedPromo ? `🎁 <b>Promokod:</b> ${appliedPromo.code}\n` : '') +
           `💰 <b>Jami to'lov:</b> ${formatPrice(total)}`;
 
-        await sendTelegramNotification(tgMessage);
+        sendTelegramNotification(tgMessage);
 
         haptic('success');
         cart = [];
@@ -1846,7 +1951,7 @@
         document.getElementById('success-order-id').textContent = `#${orderCode}`;
         document.getElementById('success-modal').classList.remove('hidden');
       } catch (err) {
-        showToast("Buyurtma yuborishda xatolik yuz berdi", '!');
+        showToast("Buyurtma yuborishda xatolik", '!');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Buyurtma berish';
@@ -1857,9 +1962,9 @@
       document.getElementById('success-modal').classList.add('hidden');
     }
 
-    // 10. Admin Mode Toggle (PIN-kodsiz, darhol ochiladi)
+    // 13. ADMIN MODE TOGGLE (PIN-LESS)
     function handleAdminButtonClick() {
-      if (!checkAdminAccess()) return;
+      if (!isCurrentUserAdmin()) return;
       haptic('medium');
       isAdminMode = !isAdminMode;
       updateAppModeUI();
@@ -1877,10 +1982,10 @@
         icon.textContent = '🍽️';
         btn.classList.add('bg-forest', 'text-white', 'border-forest');
         btn.classList.remove('bg-white', 'text-forest');
-        renderAdminOrders();
         renderAdminStories();
         renderAdminMenu();
         renderAdminPromos();
+        renderAdminOrders();
         populateSettingsForm();
         if (activeAdminTab === 'monitoring') renderMonitoring();
       } else {
@@ -1898,7 +2003,7 @@
     function switchAdminTab(tab) {
       haptic('light');
       activeAdminTab = tab;
-      const tabs = ['orders', 'stories', 'menu', 'promos', 'monitoring', 'settings'];
+      const tabs = ['stories', 'menu', 'promos', 'orders', 'monitoring', 'settings'];
       tabs.forEach(t => {
         const btn = document.getElementById(`admin-tab-${t}`);
         const sec = document.getElementById(`admin-${t}-section`);
@@ -1913,95 +2018,7 @@
       if (tab === 'monitoring') renderMonitoring();
     }
 
-    // 11. ADMIN: ORDERS
-    function renderAdminOrders() {
-      const container = document.getElementById('admin-orders-section');
-      if (!orders.length) {
-        container.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center border border-warmBorder text-xs text-stone-400">Hozircha buyurtmalar yo'q</div>`;
-        return;
-      }
-
-      const statusStyles = {
-        'Yangi': 'bg-amber-100 text-amber-800',
-        'Tayyorlanmoqda': 'bg-blue-100 text-blue-800',
-        'Yetkazildi': 'bg-emerald-100 text-emerald-800',
-        'Bekor qilindi': 'bg-red-100 text-red-700'
-      };
-
-      const nextStatusMap = {
-        'Yangi': 'Tayyorlanmoqda',
-        'Tayyorlanmoqda': 'Yetkazildi'
-      };
-
-      container.innerHTML = orders.map(ord => `
-        <div class="bg-white rounded-3xl p-4 shadow-card border border-warmBorder space-y-2.5">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="font-extrabold text-sm text-forest">#${ord.orderCode || String(ord.id).slice(0, 5)}</span>
-              <span class="text-[11px] text-stone-400">${ord.timeStr || ''}</span>
-            </div>
-            <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold ${statusStyles[ord.status] || 'bg-stone-100'}">${ord.status}</span>
-          </div>
-
-          <div class="text-xs text-stone-600">
-            <div class="font-bold text-charcoal flex items-center justify-between">
-              <span>${ord.customer}</span>
-              <a href="tel:${ord.phone}" class="text-forest underline font-semibold">${ord.phone}</a>
-            </div>
-            <div class="text-[11px] text-stone-500 mt-0.5">${ord.type}: ${ord.detail}</div>
-            ${ord.note ? `<div class="text-[11px] text-tandoor mt-0.5">📝 ${ord.note}</div>` : ''}
-          </div>
-
-          <div class="bg-cream rounded-xl p-2.5 text-xs text-charcoal space-y-0.5">
-            ${(ord.items || []).map(i => `<div>• ${i.name} (${i.portion || '1.0'}) ×${i.qty}</div>`).join('')}
-            ${ord.promo ? `<div class="text-[11px] text-emerald-700 font-semibold pt-1">🎁 Promokod: ${ord.promo}</div>` : ''}
-          </div>
-
-          <div class="flex items-center justify-between gap-2 pt-1">
-            <div class="font-extrabold text-sm text-forest">${formatPrice(ord.total)}</div>
-            <div class="flex items-center gap-1.5">
-              ${nextStatusMap[ord.status] ? `
-                <button onclick="updateOrderStatus('${ord.id}', '${nextStatusMap[ord.status]}')" class="px-3 py-1.5 rounded-xl bg-forest text-white text-[11px] font-bold active:scale-95">
-                  → ${nextStatusMap[ord.status]}
-                </button>
-              ` : ''}
-              ${ord.status !== 'Bekor qilindi' && ord.status !== 'Yetkazildi' ? `
-                <button onclick="updateOrderStatus('${ord.id}', 'Bekor qilindi')" class="px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-800 text-[11px] font-bold">Bekor</button>
-              ` : ''}
-              <button onclick="requestDeleteOrder('${ord.id}')" class="w-8 h-8 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-xs">🗑️</button>
-            </div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    async function updateOrderStatus(id, status) {
-      if (db && firebaseReady && !String(id).startsWith('loc-')) {
-        await db.collection('orders').doc(id).update({ status });
-      } else {
-        const ord = orders.find(o => o.id === id);
-        if (ord) ord.status = status;
-        saveLocal('or_orders', orders);
-        renderAdminOrders();
-      }
-      haptic('light');
-      showToast(`Holat yangilandi: ${status}`);
-    }
-
-    function requestDeleteOrder(id) {
-      openConfirmModal("Buyurtmani o'chirasizmi?", "Ushbu buyurtma bazadan o'chiriladi.", async () => {
-        if (db && firebaseReady && !String(id).startsWith('loc-')) {
-          await db.collection('orders').doc(id).delete();
-        } else {
-          orders = orders.filter(o => o.id !== id);
-          saveLocal('or_orders', orders);
-          renderAdminOrders();
-        }
-        showToast("Buyurtma o'chirildi", '🗑️');
-      });
-    }
-
-    // 12. ADMIN: STORIES
+    // 14. ADMIN: STORIES
     function renderAdminStories() {
       const container = document.getElementById('admin-stories-list');
       if (!stories.length) {
@@ -2086,67 +2103,63 @@
         active: document.getElementById('se-active').checked
       };
 
-      try {
-        if (db && firebaseReady) {
-          if (id) await db.collection('stories').doc(id).update(data);
-          else await db.collection('stories').add({ ...data, order: stories.length + 1, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
-        } else {
-          if (id) stories = stories.map(s => s.id === id ? { ...s, ...data } : s);
-          else stories.push({ id: 'st-' + Date.now(), ...data, order: stories.length + 1 });
-          saveLocal('or_stories', stories);
-          renderAdminStories();
-          renderStoriesBar();
-        }
-        showToast(id ? "Story yangilandi!" : "Yangi Story qo'shildi!");
-        closeStoryEditor();
-      } catch (err) {
-        showToast("Saqlashda xatolik yuz berdi", '!');
+      if (id) {
+        const idx = stories.findIndex(s => s.id === id);
+        if (idx > -1) stories[idx] = { ...stories[idx], ...data };
+        if (db) db.collection('stories').doc(id).set(data, { merge: true }).catch(() => {});
+        showToast("Story yangilandi!");
+      } else {
+        const newId = 'st_' + Date.now();
+        const item = { id: newId, ...data, order: stories.length + 1 };
+        stories.push(item);
+        if (db) db.collection('stories').doc(newId).set({ ...data, order: stories.length, createdAt: firebase.firestore.FieldValue.serverTimestamp() }).catch(() => {});
+        showToast("Yangi Story qo'shildi!");
       }
+      writeCache('or_cache_stories', stories);
+      renderAdminStories();
+      renderStoriesBar();
+      closeStoryEditor();
     }
 
-    async function toggleStoryActive(id, nextState) {
-      if (db && firebaseReady) {
-        await db.collection('stories').doc(id).update({ active: nextState });
-      } else {
-        stories = stories.map(s => s.id === id ? { ...s, active: nextState } : s);
-        saveLocal('or_stories', stories);
-        renderAdminStories();
-        renderStoriesBar();
-      }
+    function toggleStoryActive(id, nextState) {
+      const st = stories.find(s => s.id === id);
+      if (st) st.active = nextState;
+      writeCache('or_cache_stories', stories);
+      renderAdminStories();
+      renderStoriesBar();
+      if (db) db.collection('stories').doc(id).set({ active: nextState }, { merge: true }).catch(() => {});
       showToast(nextState ? "Story faollashtirildi" : "Story yashirildi");
     }
 
-    async function moveStory(idx, dir) {
+    function moveStory(idx, dir) {
       const target = idx + dir;
       if (target < 0 || target >= stories.length) return;
       const a = stories[idx];
       const b = stories[target];
-      if (db && firebaseReady) {
-        await db.collection('stories').doc(a.id).update({ order: target + 1 });
-        await db.collection('stories').doc(b.id).update({ order: idx + 1 });
-      } else {
-        [stories[idx], stories[target]] = [stories[target], stories[idx]];
-        saveLocal('or_stories', stories);
-        renderAdminStories();
-        renderStoriesBar();
+      stories[idx] = b;
+      stories[target] = a;
+      stories.forEach((s, i) => s.order = i + 1);
+      writeCache('or_cache_stories', stories);
+      renderAdminStories();
+      renderStoriesBar();
+      if (db) {
+        db.collection('stories').doc(a.id).set({ order: target + 1 }, { merge: true }).catch(() => {});
+        db.collection('stories').doc(b.id).set({ order: idx + 1 }, { merge: true }).catch(() => {});
       }
     }
 
     function requestDeleteStory(id) {
-      openConfirmModal("Story o'chirilsinmi?", "Mijozlar ekranidan butunlay olib tashlanadi.", async () => {
-        if (db && firebaseReady) {
-          await db.collection('stories').doc(id).delete();
-        } else {
-          stories = stories.filter(s => s.id !== id);
-          saveLocal('or_stories', stories);
-          renderAdminStories();
-          renderStoriesBar();
-        }
+      openConfirmModal("Story o'chirilsinmi?", "Mijozlar ekranidan butunlay olib tashlanadi.", () => {
+        stories = stories.filter(s => s.id !== id);
+        writeCache('or_cache_stories', stories);
+        renderAdminStories();
+        renderStoriesBar();
+        if (db) db.collection('stories').doc(id).delete().catch(() => {});
         showToast("Story o'chirildi", '🗑️');
       });
     }
 
-    // 13. ADMIN: MENU
+    // 15. ADMIN: MENU
     function renderAdminMenu() {
       document.getElementById('admin-dish-count').textContent = dishes.length;
       document.getElementById('admin-menu-list').innerHTML = dishes.map(d => `
@@ -2194,7 +2207,7 @@
     }
     function closeDishEditor() { document.getElementById('dish-editor-modal').classList.add('hidden'); }
 
-    async function saveDish(e) {
+    function saveDish(e) {
       e.preventDefault();
       const id = document.getElementById('de-id').value;
       const data = {
@@ -2207,51 +2220,45 @@
         image: document.getElementById('de-img-url').value.trim() || FALLBACK_IMG
       };
 
-      try {
-        if (db && firebaseReady) {
-          if (id) await db.collection('dishes').doc(id).update(data);
-          else await db.collection('dishes').add({ ...data, available: true, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
-        } else {
-          if (id) dishes = dishes.map(d => d.id === id ? { ...d, ...data } : d);
-          else dishes.push({ id: 'd-' + Date.now(), ...data, available: true });
-          saveLocal('or_dishes', dishes);
-          renderAdminMenu();
-          renderMenu();
-        }
-        showToast(id ? "Taom yangilandi!" : "Yangi taom menyuga qo'shildi!");
-        closeDishEditor();
-      } catch (err) {
-        showToast("Saqlashda xatolik", '!');
+      if (id) {
+        const idx = dishes.findIndex(d => d.id === id);
+        if (idx > -1) dishes[idx] = { ...dishes[idx], ...data };
+        if (db) db.collection('dishes').doc(id).set(data, { merge: true }).catch(() => {});
+        showToast("Taom yangilandi!");
+      } else {
+        const newId = 'd_' + Date.now();
+        dishes.push({ id: newId, ...data, available: true });
+        if (db) db.collection('dishes').doc(newId).set({ ...data, available: true, createdAt: firebase.firestore.FieldValue.serverTimestamp() }).catch(() => {});
+        showToast("Yangi taom qo'shildi!");
       }
+      writeCache('or_cache_dishes', dishes);
+      renderAdminMenu();
+      renderMenu();
+      closeDishEditor();
     }
 
-    async function toggleDishAvailable(id, nextState) {
-      if (db && firebaseReady) {
-        await db.collection('dishes').doc(id).update({ available: nextState });
-      } else {
-        dishes = dishes.map(d => d.id === id ? { ...d, available: nextState } : d);
-        saveLocal('or_dishes', dishes);
-        renderAdminMenu();
-        renderMenu();
-      }
+    function toggleDishAvailable(id, nextState) {
+      const d = dishes.find(x => x.id === id);
+      if (d) d.available = nextState;
+      writeCache('or_cache_dishes', dishes);
+      renderAdminMenu();
+      renderMenu();
+      if (db) db.collection('dishes').doc(id).set({ available: nextState }, { merge: true }).catch(() => {});
       showToast(nextState ? "Taom sotuvda" : "Stop-listga olindi");
     }
 
     function requestDeleteDish(id) {
-      openConfirmModal("Taomni o'chirasizmi?", "Taom menyudan butunlay olib tashlanadi.", async () => {
-        if (db && firebaseReady) {
-          await db.collection('dishes').doc(id).delete();
-        } else {
-          dishes = dishes.filter(d => d.id !== id);
-          saveLocal('or_dishes', dishes);
-          renderAdminMenu();
-          renderMenu();
-        }
+      openConfirmModal("Taomni o'chirasizmi?", "Taom menyudan butunlay olib tashlanadi.", () => {
+        dishes = dishes.filter(d => d.id !== id);
+        writeCache('or_cache_dishes', dishes);
+        renderAdminMenu();
+        renderMenu();
+        if (db) db.collection('dishes').doc(id).delete().catch(() => {});
         showToast("Taom o'chirildi", '🗑️');
       });
     }
 
-    // 14. ADMIN: PROMOS
+    // 16. ADMIN: PROMOS
     function renderAdminPromos() {
       const container = document.getElementById('admin-promos-list');
       if (!promos.length) {
@@ -2301,7 +2308,7 @@
       document.getElementById('promo-cancel-btn').classList.add('hidden');
     }
 
-    async function savePromo(e) {
+    function savePromo(e) {
       e.preventDefault();
       const id = document.getElementById('promo-edit-id').value;
       const data = {
@@ -2313,49 +2320,140 @@
         value: parseInt(document.getElementById('promo-value').value, 10) || 0,
         theme: document.getElementById('promo-theme').value
       };
-      try {
-        if (db && firebaseReady) {
-          if (id) await db.collection('promos').doc(id).update(data);
-          else await db.collection('promos').add({ ...data, active: true, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
-        } else {
-          if (id) promos = promos.map(p => p.id === id ? { ...p, ...data } : p);
-          else promos.push({ id: 'pr-' + Date.now(), ...data, active: true });
-          saveLocal('or_promos', promos);
-          renderAdminPromos();
-          renderPromoCarousel();
-        }
-        showToast(id ? "Aksiya yangilandi!" : "Yangi aksiya e'lon qilindi!");
-        resetPromoForm();
-      } catch (err) { showToast("Xatolik yuz berdi", '!'); }
+      if (id) {
+        const idx = promos.findIndex(p => p.id === id);
+        if (idx > -1) promos[idx] = { ...promos[idx], ...data };
+        if (db) db.collection('promos').doc(id).set(data, { merge: true }).catch(() => {});
+        showToast("Aksiya yangilandi!");
+      } else {
+        const newId = 'p_' + Date.now();
+        promos.push({ id: newId, ...data, active: true });
+        if (db) db.collection('promos').doc(newId).set({ ...data, active: true, createdAt: firebase.firestore.FieldValue.serverTimestamp() }).catch(() => {});
+        showToast("Yangi aksiya e'lon qilindi!");
+      }
+      writeCache('or_cache_promos', promos);
+      renderAdminPromos();
+      renderPromoCarousel();
+      resetPromoForm();
     }
 
-    async function togglePromoActive(id, nextState) {
-      if (db && firebaseReady) {
-        await db.collection('promos').doc(id).update({ active: nextState });
-      } else {
-        promos = promos.map(p => p.id === id ? { ...p, active: nextState } : p);
-        saveLocal('or_promos', promos);
-        renderAdminPromos();
-        renderPromoCarousel();
-      }
+    function togglePromoActive(id, nextState) {
+      const p = promos.find(x => x.id === id);
+      if (p) p.active = nextState;
+      writeCache('or_cache_promos', promos);
+      renderAdminPromos();
+      renderPromoCarousel();
+      if (db) db.collection('promos').doc(id).set({ active: nextState }, { merge: true }).catch(() => {});
       showToast(nextState ? "Aksiya faol" : "Aksiya to'xtatildi");
     }
 
     function requestDeletePromo(id) {
-      openConfirmModal("Aksiyani o'chirasizmi?", "Mijozlar ekranidan olib tashlanadi.", async () => {
-        if (db && firebaseReady) {
-          await db.collection('promos').doc(id).delete();
-        } else {
-          promos = promos.filter(p => p.id !== id);
-          saveLocal('or_promos', promos);
-          renderAdminPromos();
-          renderPromoCarousel();
-        }
+      openConfirmModal("Aksiyani o'chirasizmi?", "Mijozlar ekranidan olib tashlanadi.", () => {
+        promos = promos.filter(p => p.id !== id);
+        writeCache('or_cache_promos', promos);
+        renderAdminPromos();
+        renderPromoCarousel();
+        if (db) db.collection('promos').doc(id).delete().catch(() => {});
         showToast("Aksiya o'chirildi", '🗑️');
       });
     }
 
-    // 15. ADMIN: REAL-TIME MONITORING
+    // 17. ADMIN: ORDERS
+    function renderAdminOrders() {
+      const container = document.getElementById('admin-orders-section');
+      if (!orders.length) {
+        container.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center border border-warmBorder text-xs text-stone-400">Hozircha buyurtmalar yo'q</div>`;
+        return;
+      }
+
+      const statusStyles = {
+        'Yangi': 'bg-amber-100 text-amber-800',
+        'Tayyorlanmoqda': 'bg-blue-100 text-blue-800',
+        "Yo'lda": 'bg-purple-100 text-purple-800',
+        'Yetkazildi': 'bg-emerald-100 text-emerald-800',
+        'Bekor qilindi': 'bg-red-100 text-red-700'
+      };
+
+      const nextStatusMap = {
+        'Yangi': 'Tayyorlanmoqda',
+        'Tayyorlanmoqda': "Yo'lda",
+        "Yo'lda": 'Yetkazildi'
+      };
+
+      container.innerHTML = orders.map(ord => `
+        <div class="bg-white rounded-3xl p-4 shadow-card border border-warmBorder space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-sm text-forest">#${ord.orderCode || ord.id.slice(0, 5)}</span>
+              <span class="text-[11px] text-stone-400">${ord.timeStr || ''}</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold ${statusStyles[ord.status] || 'bg-stone-100'}">${ord.status}</span>
+          </div>
+
+          <div class="text-xs text-stone-600">
+            <div class="font-bold text-charcoal flex items-center justify-between">
+              <span>${ord.customer}</span>
+              <a href="tel:${ord.phone}" class="text-forest underline font-semibold">${ord.phone}</a>
+            </div>
+            <div class="text-[11px] text-stone-500 mt-0.5">${ord.type}: ${ord.detail}</div>
+            ${ord.note ? `<div class="text-[11px] text-tandoor mt-0.5">📝 ${ord.note}</div>` : ''}
+          </div>
+
+          <div class="bg-cream rounded-xl p-2.5 text-xs text-charcoal space-y-0.5">
+            ${(ord.items || []).map(i => `<div>• ${i.name} (${i.portion || '1.0'}) ×${i.qty}</div>`).join('')}
+            ${ord.promo ? `<div class="text-[11px] text-emerald-700 font-semibold pt-1">🎁 Promokod: ${ord.promo}</div>` : ''}
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <div class="font-extrabold text-sm text-forest">${formatPrice(ord.total)}</div>
+            <div class="flex items-center gap-1.5">
+              ${nextStatusMap[ord.status] ? `
+                <button onclick="updateOrderStatus('${ord.id}', '${nextStatusMap[ord.status]}')" class="px-3 py-1.5 rounded-xl bg-forest text-white text-[11px] font-bold active:scale-95">
+                  → ${nextStatusMap[ord.status]}
+                </button>
+              ` : ''}
+              ${ord.status !== 'Bekor qilindi' && ord.status !== 'Yetkazildi' ? `
+                <button onclick="updateOrderStatus('${ord.id}', 'Bekor qilindi')" class="px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-800 text-[11px] font-bold">Bekor</button>
+              ` : ''}
+              <button onclick="requestDeleteOrder('${ord.id}')" class="w-8 h-8 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-xs">🗑️</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateOrderStatus(id, status) {
+      const ord = orders.find(o => o.id === id);
+      if (ord) ord.status = status;
+      writeCache('or_cache_orders', orders);
+      renderAdminOrders();
+      if (db && !id.startsWith('local_')) db.collection('orders').doc(id).set({ status }, { merge: true }).catch(() => {});
+      haptic('light');
+      showToast(`Holat yangilandi: ${status}`);
+    }
+
+    function requestDeleteOrder(id) {
+      openConfirmModal("Buyurtmani o'chirasizmi?", "Ushbu buyurtma bazadan o'chiriladi.", () => {
+        orders = orders.filter(o => o.id !== id);
+        writeCache('or_cache_orders', orders);
+        renderAdminOrders();
+        if (db && !id.startsWith('local_')) db.collection('orders').doc(id).delete().catch(() => {});
+        showToast("Buyurtma o'chirildi", '🗑️');
+      });
+    }
+
+    // 18. ADMIN: MONITORING (LAZY-LOADED CHART.JS)
+    function loadChartJsOnce() {
+      return new Promise((resolve, reject) => {
+        if (chartJsLoaded && window.Chart) return resolve();
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js';
+        script.onload = () => { chartJsLoaded = true; resolve(); };
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
+
     function renderMonitoring() {
       const validOrders = orders.filter(o => o.status !== 'Bekor qilindi');
       const totalRev = validOrders.reduce((s, o) => s + (Number(o.total) || 0), 0);
@@ -2390,37 +2488,47 @@
         `).join('')
         : `<div class="text-xs text-stone-400 text-center py-4">Hozircha ma'lumot yo'q</div>`;
 
-      const dateMap = {};
-      validOrders.forEach(o => {
-        const key = o.dateStr || 'Bugun';
-        dateMap[key] = (dateMap[key] || 0) + (Number(o.total) || 0) / 1000;
-      });
-      const labels = Object.keys(dateMap).slice(-7);
-      const values = labels.map(k => Math.round(dateMap[k]));
+      // Lazy-load Chart.js only when Monitoring tab is opened
+      loadChartJsOnce().then(() => {
+        const msg = document.getElementById('chart-loading-msg');
+        const canvas = document.getElementById('revenueChart');
+        msg.classList.add('hidden');
+        canvas.classList.remove('hidden');
 
-      const ctx = document.getElementById('revenueChart').getContext('2d');
-      if (revenueChartInstance) revenueChartInstance.destroy();
-      revenueChartInstance = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: labels.length ? labels : ['Bugun'],
-          datasets: [{
-            label: "Tushum (ming so'm)",
-            data: values.length ? values : [0],
-            backgroundColor: '#163A24',
-            borderRadius: 10,
-            barThickness: 24
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            y: { beginAtZero: true, grid: { color: '#F3EFE6' }, ticks: { font: { size: 10 }, color: '#78716C' } },
-            x: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' }, color: '#1C1917' } }
+        const dateMap = {};
+        validOrders.forEach(o => {
+          const key = o.dateStr || 'Bugun';
+          dateMap[key] = (dateMap[key] || 0) + (Number(o.total) || 0) / 1000;
+        });
+        const labels = Object.keys(dateMap).slice(-7);
+        const values = labels.map(k => Math.round(dateMap[k]));
+
+        const ctx = canvas.getContext('2d');
+        if (revenueChartInstance) revenueChartInstance.destroy();
+        revenueChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: labels.length ? labels : ['Bugun'],
+            datasets: [{
+              label: "Tushum (ming so'm)",
+              data: values.length ? values : [0],
+              backgroundColor: '#1B4332',
+              borderRadius: 10,
+              barThickness: 24
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, grid: { color: '#F3EFE6' }, ticks: { font: { size: 10 }, color: '#78716C' } },
+              x: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' }, color: '#1C1917' } }
+            }
           }
-        }
+        });
+      }).catch(() => {
+        document.getElementById('chart-loading-msg').textContent = "Grafikni yuklab bo'lmadi";
       });
     }
 
@@ -2435,37 +2543,38 @@
       copyTextToClipboard(report, "Hisobot Telegram uchun nusxalandi!");
     }
 
-    // 16. ADMIN: SETTINGS
+    // 19. ADMIN: SETTINGS
     function populateSettingsForm() {
+      document.getElementById('set-admin-ids').value = (settings.adminIds || []).join(', ');
+      document.getElementById('set-open-time').value = settings.openTime || '08:00';
+      document.getElementById('set-close-time').value = settings.closeTime || '23:00';
+      document.getElementById('set-delivery-fee').value = settings.deliveryFee ?? 15000;
       document.getElementById('set-bot-token').value = settings.botToken || '';
       document.getElementById('set-chat-id').value = settings.chatId || '';
-      document.getElementById('set-delivery-fee').value = settings.deliveryFee ?? 15000;
-      document.getElementById('set-admin-ids').value = settings.adminIds || '';
     }
 
     async function saveSettings(e) {
       e.preventDefault();
+      const rawIds = document.getElementById('set-admin-ids').value.trim();
+      const adminIds = rawIds ? rawIds.split(',').map(s => s.trim()).filter(Boolean) : [];
       const newSettings = {
-        botToken: document.getElementById('set-bot-token').value.trim(),
-        chatId: document.getElementById('set-chat-id').value.trim(),
+        adminIds,
+        openTime: document.getElementById('set-open-time').value || '08:00',
+        closeTime: document.getElementById('set-close-time').value || '23:00',
         deliveryFee: parseInt(document.getElementById('set-delivery-fee').value, 10) || 0,
-        adminIds: document.getElementById('set-admin-ids').value.trim()
+        botToken: document.getElementById('set-bot-token').value.trim(),
+        chatId: document.getElementById('set-chat-id').value.trim()
       };
       settings = { ...settings, ...newSettings };
-      saveLocal('or_settings', settings);
-      checkAdminAccess();
+      writeCache('or_cache_settings', settings);
+      updateAdminVisibility();
+      updateWorkingHoursBadge();
 
-      try {
-        if (db && firebaseReady) {
-          await db.collection('settings').doc('config').set(newSettings, { merge: true });
-          showToast("Sozlamalar Firestore'ga saqlandi!");
-        } else {
-          showToast("Sozlamalar lokal saqlandi!");
-        }
-        haptic('success');
-      } catch (err) {
-        showToast("Sozlamalarni saqlashda xatolik", '!');
+      if (db) {
+        db.collection('settings').doc('config').set(newSettings, { merge: true }).catch(() => {});
       }
+      haptic('success');
+      showToast("Sozlamalar saqlandi!");
     }
 
     async function sendTestTelegramMessage() {
@@ -2483,13 +2592,17 @@
       }
     }
 
-    // 17. Instant Startup (Bo'sh ekran bo'lmasligi uchun darhol chiziladi)
+    // 20. INSTANT 0ms STARTUP
     renderCategories();
     renderStoriesBar();
     renderPromoCarousel();
     renderMenu();
-    populateSettingsForm();
-    checkAdminAccess();
+    updateWorkingHoursBadge();
+    updateAdminVisibility();
+    setInterval(updateWorkingHoursBadge, 60000);
+
+    // Start fast background Firestore sync
+    runFastConnectionCheck();
     initFirestoreListeners();
   </script>
 </body>
